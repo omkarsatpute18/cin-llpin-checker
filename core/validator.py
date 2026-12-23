@@ -29,6 +29,13 @@ def _detect_identifier_type(value: str) -> IdentifierType:
     if len(value) == CIN_LENGTH:
         return "CIN"
 
+    # Detect a CIN with a missing initial listing character.
+    if re.fullmatch(
+        r"[0-9]{5}[A-Z]{2}[0-9]{4}[A-Z]{3}[0-9]{6}",
+        value,
+    ):
+        return "CIN"
+
     if "-" in value and len(value) <= 12:
         return "LLPIN"
 
@@ -45,7 +52,6 @@ def _detect_identifier_type(value: str) -> IdentifierType:
         return "CIN"
 
     return "Unknown"
-
 
 def _validate_cin(
     result: ValidationResult,
