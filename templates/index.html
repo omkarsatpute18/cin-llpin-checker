@@ -3,11 +3,13 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description"
-          content="Validate and decode Indian CIN and LLPIN identifiers in batches.">
+          content="Batch structure validation for Indian CIN and LLPIN identifiers.">
 
     <title>CIN & LLPIN Checker</title>
+
+    <link rel="icon" href="data:,">
 
     <link rel="stylesheet"
           href="{{ url_for('static', filename='css/style.css') }}">
@@ -18,145 +20,152 @@
 
 <body>
 
-    <header class="site-header">
-        <div class="shell header-inner">
-            <a class="brand" href="{{ url_for('index') }}">
-                <span class="brand-mark" aria-hidden="true">ID</span>
-                <span>Identity Check</span>
+    <header class="header">
+        <div class="container nav">
+
+            <a href="{{ url_for('index') }}" class="wordmark">
+                Identifier<span>desk</span>
             </a>
 
-            <a class="header-link"
+            <a class="external-link"
                href="https://www.mca.gov.in/content/mca/global/en/mca/fo-llp-services/company-llp-name-search.html"
                target="_blank"
                rel="noopener noreferrer">
                 MCA lookup ↗
             </a>
+
         </div>
     </header>
 
-    <main class="shell main-content">
+    <main class="container">
 
-        <section class="intro">
-            <h1>CIN & LLPIN Checker</h1>
-            <p>
-                Validate multiple Indian company and LLP identifiers,
-                decode their information, and identify formatting errors.
-            </p>
-        </section>
+        <div class="page-heading">
+            <h1>Check CINs & LLPINs</h1>
+            <p>Check the format of Indian corporate identifiers and decode their details.</p>
+        </div>
 
-        <div class="workspace">
+        <div class="input-workspace">
 
-            <section class="panel input-panel">
-                <form method="POST"
-                      action="{{ url_for('index') }}#results">
+            <form method="POST"
+                  action="{{ url_for('index') }}#results"
+                  class="checker-form">
 
-                    <div class="panel-heading">
-                        <label for="identifiers">Enter identifiers</label>
+                <div class="field-heading">
 
-                        <button type="button"
-                                id="load-examples"
-                                class="example-button"
-                                hidden>
-                            Load examples
-                        </button>
-                    </div>
+                    <label for="identifiers">Identifiers</label>
 
-                    <p id="input-help" class="helper-text">
-                        Paste one CIN or LLPIN per line.
-                        Lowercase letters and surrounding spaces are accepted.
-                    </p>
+                    <button type="button"
+                            class="text-button"
+                            id="load-examples"
+                            hidden>
+                        Use sample batch
+                    </button>
 
-                    <textarea
-                        id="identifiers"
-                        name="identifiers"
-                        rows="8"
-                        spellcheck="false"
-                        autocomplete="off"
-                        autocapitalize="off"
-                        aria-describedby="input-help input-count"
-                        data-max-lines="{{ max_batch_size }}"
-                        data-max-chars="{{ max_input_length }}"
-                        placeholder="L17110MH1973PLC019786&#10;AAA-1234"
-                    >{{ input_text }}</textarea>
+                </div>
 
-                    <div class="input-meta">
-                        <span id="input-count">
-                            Maximum {{ max_batch_size }} identifiers
-                        </span>
+                <p id="input-help" class="field-help">
+                    One identifier per line. Case and surrounding spaces are ignored.
+                </p>
 
-                        <span>
-                            {{ "{:,}".format(max_input_length) }} character limit
-                        </span>
-                    </div>
+                <textarea
+                    id="identifiers"
+                    name="identifiers"
+                    rows="5"
+                    spellcheck="false"
+                    autocapitalize="off"
+                    autocomplete="off"
+                    aria-describedby="input-help input-count"
+                    data-max-lines="{{ max_batch_size }}"
+                    data-max-chars="{{ max_input_length }}"
+                    placeholder="L17110MH1973PLC019786&#10;AAA-1234"
+                >{{ input_text }}</textarea>
 
-                    <div class="form-actions">
-                        <button type="submit" class="button primary">
-                            Check identifiers
-                        </button>
+                <div class="form-meta">
 
-                        <a href="{{ url_for('index') }}"
-                           class="button secondary">
-                            Clear
-                        </a>
-                    </div>
+                    <span id="input-count">
+                        Up to {{ max_batch_size }} identifiers
+                    </span>
 
-                </form>
-            </section>
+                    <span>
+                        {{ "{:,}".format(max_input_length) }} character limit
+                    </span>
 
-            <aside class="panel guide-panel">
+                </div>
 
-                <h2>Identifier formats</h2>
+                <div class="actions">
 
-                <div class="format-example">
-                    <div class="format-title">CIN</div>
+                    <button type="submit" class="check-button">
+                        Check identifiers
+                        <span aria-hidden="true">→</span>
+                    </button>
+
+                    <a href="{{ url_for('index') }}" class="clear-link">
+                        Clear
+                    </a>
+
+                </div>
+
+            </form>
+
+            <aside class="reference">
+
+                <h2>Format reference</h2>
+
+                <div class="reference-item">
+                    <strong>CIN</strong>
                     <code>L17110MH1973PLC019786</code>
                     <p>21 characters · Company</p>
                 </div>
 
-                <div class="format-example">
-                    <div class="format-title">LLPIN</div>
+                <div class="reference-item">
+                    <strong>LLPIN</strong>
                     <code>AAA-1234</code>
-                    <p>8 characters · Limited Liability Partnership</p>
+                    <p>8 characters · LLP</p>
                 </div>
 
-                <div class="scope-note">
-                    <strong>Format validation only</strong>
-
-                    <p>
-                        A valid format does not confirm that an identifier
-                        exists in MCA records or that its entity is active.
-                    </p>
-                </div>
+                <p class="reference-note">
+                    This tool checks format only. Actual registration
+                    and company status must be verified through MCA records.
+                </p>
 
             </aside>
+
         </div>
 
-        <section id="results" class="results-section"
+        <section id="results" class="results"
                  aria-labelledby="results-title">
 
-            <h2 id="results-title">Validation results</h2>
+            <div class="results-heading">
+                <h2 id="results-title">Results</h2>
+
+                {% if batch and batch.results %}
+                    <span>
+                        {{ batch.total_count }}
+                        {{ "identifier" if batch.total_count == 1 else "identifiers" }}
+                        checked
+                    </span>
+                {% endif %}
+            </div>
 
             {% if batch is none %}
 
                 <div class="empty-state">
-                    <strong>No identifiers checked</strong>
-                    <p>Enter a list of identifiers to view your results.</p>
+                    Results will appear here after you check your identifiers.
                 </div>
 
             {% else %}
 
                 <div id="stale-results"
-                     class="notice warning"
+                     class="message warning"
                      role="status"
                      hidden>
-                    Input has changed. Check again to refresh these results.
+                    The input has changed. Check again to update the results.
                 </div>
 
                 {% if batch.errors %}
 
-                    <div class="notice error" role="alert">
+                    <div class="message error" role="alert">
                         <strong>Unable to process the batch</strong>
-
                         <ul>
                             {% for error in batch.errors %}
                                 <li>{{ error }}</li>
@@ -168,34 +177,33 @@
 
                 {% if batch.results %}
 
-                    <div class="summary-grid">
+                    <dl class="summary">
 
-                        <div class="summary-card">
-                            <span class="summary-label">Total</span>
-                            <strong>{{ batch.total_count }}</strong>
+                        <div>
+                            <dt>Total</dt>
+                            <dd>{{ batch.total_count }}</dd>
                         </div>
 
-                        <div class="summary-card valid-summary">
-                            <span class="summary-label">Valid</span>
-                            <strong>{{ batch.valid_count }}</strong>
+                        <div>
+                            <dt>Valid</dt>
+                            <dd class="positive">{{ batch.valid_count }}</dd>
                         </div>
 
-                        <div class="summary-card invalid-summary">
-                            <span class="summary-label">Invalid / unsupported</span>
-                            <strong>{{ batch.invalid_count }}</strong>
+                        <div>
+                            <dt>Invalid / unsupported</dt>
+                            <dd class="negative">{{ batch.invalid_count }}</dd>
                         </div>
 
-                        <div class="summary-card duplicate-summary">
-                            <span class="summary-label">Duplicates</span>
-                            <strong>{{ batch.duplicate_count }}</strong>
+                        <div>
+                            <dt>Duplicates</dt>
+                            <dd class="caution">{{ batch.duplicate_count }}</dd>
                         </div>
 
-                    </div>
+                    </dl>
 
                     {% if batch.duplicate_count %}
-                        <p class="summary-note">
-                            Duplicate entries are included in the total
-                            and validity counts.
+                        <p class="duplicate-note">
+                            Duplicate entries are included in the validity counts.
                         </p>
                     {% endif %}
 
@@ -203,16 +211,15 @@
 
                         {% for result in batch.results %}
 
-                            <article class="result-card
-                                {{ 'valid-card' if result.valid else 'invalid-card' }}">
+                            <article class="result-entry">
 
-                                <div class="result-header">
+                                <div class="entry-heading">
 
-                                    <div class="identifier-block">
+                                    <div class="entry-identity">
 
-                                        <div class="line-number">
+                                        <span class="line-label">
                                             Line {{ result.line_number }}
-                                        </div>
+                                        </span>
 
                                         <code class="identifier">
                                             {{- result.normalized[:96] -}}
@@ -220,6 +227,15 @@
                                                 …
                                             {%- endif -%}
                                         </code>
+
+                                        <span class="entity-label">
+                                            {% if result.identifier_type != "Unknown" %}
+                                                {{ result.identifier_type }}
+                                                · {{ result.entity_type }}
+                                            {% else %}
+                                                Unrecognized format
+                                            {% endif %}
+                                        </span>
 
                                         {% if result.original != result.normalized %}
                                             <p class="original-input">
@@ -229,23 +245,16 @@
                                             </p>
                                         {% endif %}
 
-                                        <p class="entity-label">
-                                            {% if result.identifier_type != "Unknown" %}
-                                                {{ result.identifier_type }}
-                                                · {{ result.entity_type }}
-                                            {% else %}
-                                                Unrecognized format
-                                            {% endif %}
-                                        </p>
-
                                     </div>
 
                                     {% if result.valid %}
-                                        <span class="status valid-status">
+                                        <span class="result-status positive">
+                                            <span aria-hidden="true">✓</span>
                                             Valid format
                                         </span>
                                     {% else %}
-                                        <span class="status invalid-status">
+                                        <span class="result-status negative">
+                                            <span aria-hidden="true">×</span>
                                             Invalid or unsupported
                                         </span>
                                     {% endif %}
@@ -254,11 +263,13 @@
 
                                 {% if result.identifier_type == "CIN" %}
 
-                                    <dl class="field-grid">
+                                    <dl class="details">
 
                                         <div>
-                                            <dt>Listing status</dt>
-                                            <dd>{{ result.listing_status or "Not decoded" }}</dd>
+                                            <dt>Listing</dt>
+                                            <dd>
+                                                {{ result.listing_status or "Not decoded" }}
+                                            </dd>
                                         </div>
 
                                         <div>
@@ -272,28 +283,31 @@
                                         </div>
 
                                         <div>
-                                            <dt>Incorporation year</dt>
-                                            <dd>{{ result.incorporation_year or "Not decoded" }}</dd>
+                                            <dt>Incorporated</dt>
+                                            <dd>
+                                                {{ result.incorporation_year or "Not decoded" }}
+                                            </dd>
                                         </div>
 
                                         <div>
-                                            <dt>Company classification</dt>
+                                            <dt>Company type</dt>
                                             <dd>
                                                 {{ result.company_type or "Not decoded" }}
-                                                {% if result.company_type_code %}
-                                                    ({{ result.company_type_code }})
-                                                {% endif %}
                                             </dd>
                                         </div>
 
                                         <div>
                                             <dt>Industry code</dt>
-                                            <dd>{{ result.industry_code or "Not decoded" }}</dd>
+                                            <dd class="mono">
+                                                {{ result.industry_code or "Not decoded" }}
+                                            </dd>
                                         </div>
 
                                         <div>
-                                            <dt>Registration number</dt>
-                                            <dd>{{ result.registration_number or "Not decoded" }}</dd>
+                                            <dt>Registration no.</dt>
+                                            <dd class="mono">
+                                                {{ result.registration_number or "Not decoded" }}
+                                            </dd>
                                         </div>
 
                                         {% if result.roc_jurisdiction %}
@@ -307,36 +321,40 @@
 
                                 {% elif result.identifier_type == "LLPIN" %}
 
-                                    <dl class="field-grid">
+                                    <dl class="details">
 
                                         <div>
-                                            <dt>Listing status</dt>
+                                            <dt>Listing</dt>
                                             <dd>Not applicable</dd>
                                         </div>
 
                                         <div>
                                             <dt>State</dt>
-                                            <dd>Not encoded in LLPIN</dd>
+                                            <dd>Not encoded</dd>
                                         </div>
 
                                         <div>
-                                            <dt>Incorporation year</dt>
-                                            <dd>Not encoded in LLPIN</dd>
+                                            <dt>Incorporated</dt>
+                                            <dd>Not encoded</dd>
                                         </div>
 
                                         <div>
-                                            <dt>Classification</dt>
-                                            <dd>Limited Liability Partnership</dd>
+                                            <dt>Entity type</dt>
+                                            <dd>LLP</dd>
                                         </div>
 
                                         <div>
-                                            <dt>Alphabetic prefix</dt>
-                                            <dd>{{ result.llpin_prefix or "Not decoded" }}</dd>
+                                            <dt>Prefix</dt>
+                                            <dd class="mono">
+                                                {{ result.llpin_prefix or "Not decoded" }}
+                                            </dd>
                                         </div>
 
                                         <div>
-                                            <dt>Numeric sequence</dt>
-                                            <dd>{{ result.llpin_sequence or "Not decoded" }}</dd>
+                                            <dt>Sequence</dt>
+                                            <dd class="mono">
+                                                {{ result.llpin_sequence or "Not decoded" }}
+                                            </dd>
                                         </div>
 
                                     </dl>
@@ -344,8 +362,9 @@
                                 {% endif %}
 
                                 {% if result.errors %}
-                                    <div class="notice error">
-                                        <strong>Validation errors</strong>
+
+                                    <div class="message error">
+                                        <strong>What needs fixing</strong>
 
                                         <ul>
                                             {% for error in result.errors %}
@@ -353,11 +372,13 @@
                                             {% endfor %}
                                         </ul>
                                     </div>
+
                                 {% endif %}
 
                                 {% if result.warnings %}
-                                    <div class="notice warning">
-                                        <strong>Warnings</strong>
+
+                                    <div class="message warning">
+                                        <strong>Notes</strong>
 
                                         <ul>
                                             {% for warning in result.warnings %}
@@ -365,6 +386,7 @@
                                             {% endfor %}
                                         </ul>
                                     </div>
+
                                 {% endif %}
 
                             </article>
@@ -379,14 +401,12 @@
 
         </section>
 
-    </main>
+        <footer class="footer">
+            <span>Independent corporate identifier checker</span>
+            <span>No database is used.</span>
+        </footer>
 
-    <footer class="site-footer">
-        <div class="shell footer-inner">
-            <p>Independent CIN & LLPIN format checker.</p>
-            <p>Registration and current entity status are not verified.</p>
-        </div>
-    </footer>
+    </main>
 
 </body>
 </html>
