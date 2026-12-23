@@ -10,7 +10,11 @@ from core.schemas import BatchResult
 from core.validator import validate_batch
 
 
-app = Flask(__name__)
+app = Flask(
+    __name__,
+    static_folder="public/static",
+    static_url_path="/static",
+)
 
 # HTTP request limits provide additional protection beyond
 # the character and batch limits enforced by the validator.
