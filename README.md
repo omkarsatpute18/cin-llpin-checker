@@ -271,5 +271,10 @@ The project includes a documented example of incorrect AI-generated identifier d
 Official verification should always be performed through the MCA portal when required.
 
 ## Live Demo
+## Live Demo
 
-The production URL will be added after public deployment is verified.
+**Production URL:** https://cin-llpin-checker-beryl.vercel.app/
+
+The application is deployed on Vercel and is publicly accessible without authentication.
+
+No local installation or API key is required to use the live application.
